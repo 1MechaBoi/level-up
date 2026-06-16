@@ -1,0 +1,166 @@
+.page {
+  width: 100%;
+  padding: var(--space-lg) var(--space-md) calc(var(--nav-height) + var(--space-lg));
+}
+
+.header { margin-bottom: var(--space-md); }
+
+.kicker {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+}
+
+.title {
+  font-size: 1.6rem;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+.empty {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+  margin-top: var(--space-md);
+}
+
+/* ── Board ────────────────────────────────────────────────── */
+.board {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-sm) var(--space-md);
+}
+
+.top {
+  border-color: var(--rank-color);
+  box-shadow: 0 0 14px var(--rank-glow), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.me {
+  background: linear-gradient(120deg, rgba(79, 122, 255, 0.12), var(--bg-panel));
+  border-color: var(--accent);
+  box-shadow: 0 0 16px rgba(79, 122, 255, 0.3);
+}
+
+.position {
+  width: 24px;
+  flex-shrink: 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-dim);
+}
+
+.medal { color: var(--rank-color); }
+
+.crest {
+  position: relative;
+  width: 40px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  box-shadow: 0 0 12px var(--rank-glow);
+}
+
+.crest::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  background: rgba(10, 10, 18, 0.55);
+}
+
+.crestLetter {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #fff;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+}
+
+.info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.youTag {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent-bright);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  padding: 1px 4px;
+}
+
+.meta {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-dim);
+}
+
+.streak {
+  font-family: var(--font-mono);
+  color: var(--accent-bright);
+}
+
+.flame { font-family: initial; }
+
+/* Blue flame at 17+ day streaks. */
+.streakBlue { color: #93c5fd; }
+.streakBlue .flame {
+  filter: hue-rotate(205deg) saturate(1.35) brightness(1.08)
+    drop-shadow(0 0 3px rgba(59, 130, 246, 0.7));
+}
+
+.xp {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--accent-bright);
+}
+
+.xp small {
+  font-size: 0.6rem;
+  color: var(--text-dim);
+  font-weight: 400;
+}

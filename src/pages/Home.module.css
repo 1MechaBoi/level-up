@@ -1,0 +1,115 @@
+.page {
+  width: 100%;
+  padding-bottom: calc(var(--nav-height) + var(--space-lg));
+}
+
+.body {
+  padding: 0 var(--space-md);
+}
+
+.questHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+}
+
+.questTitle {
+  font-size: 1.2rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.questSub {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
+.doneBtn {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent-bright), var(--purple));
+  border-radius: var(--radius-sm);
+  padding: 8px 18px;
+  box-shadow: var(--glow-blue);
+  transition: transform 0.12s, box-shadow 0.18s;
+}
+
+.doneBtn:hover { transform: translateY(-1px); box-shadow: var(--glow-blue-strong); }
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.progressTrack {
+  flex: 1;
+  height: 6px;
+  background: var(--bg-panel-2);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-bright), var(--accent));
+  box-shadow: 0 0 8px rgba(79, 122, 255, 0.6);
+  border-radius: 100px;
+  transition: width 0.4s var(--ease-out);
+}
+
+.progressText {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-dim);
+  min-width: 38px;
+  text-align: right;
+}
+
+.quests { display: flex; flex-direction: column; }
+
+.catGroup { margin-bottom: var(--space-md); }
+
+.catDivider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.catIcon { font-size: 1rem; }
+
+.catName {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.catLine {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border), transparent);
+}
+
+.report { animation: scoreReveal 0.4s var(--ease-in-out); }
+
+.saveError {
+  color: var(--danger);
+  font-size: 0.82rem;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: var(--space-md);
+}

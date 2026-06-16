@@ -1,0 +1,217 @@
+.header {
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+}
+
+.greetRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+}
+
+.greeting {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+}
+
+.name {
+  font-size: 1.6rem;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+.streakChip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(249, 115, 22, 0.14);
+  border: 1px solid rgba(249, 115, 22, 0.4);
+  border-radius: 100px;
+  padding: 5px 12px;
+  animation: fireFlicker 1.6s ease-in-out infinite;
+}
+
+.streakNum {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--fire-standard);
+}
+
+.streakBlue {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 0 14px rgba(59, 130, 246, 0.5);
+  animation: fireFlickerBlue 1.4s ease-in-out infinite;
+}
+
+.streakBlue .streakNum { color: #93c5fd; }
+
+/* Recolor the 🔥 emoji into a blue flame at 17+ day streaks. */
+.streakBlue span:first-child {
+  filter: hue-rotate(205deg) saturate(1.35) brightness(1.08)
+    drop-shadow(0 0 5px rgba(59, 130, 246, 0.7));
+}
+
+@keyframes fireFlickerBlue {
+  0%, 100% { box-shadow: 0 0 12px rgba(59, 130, 246, 0.45); }
+  50% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.75); }
+}
+
+/* ── Status card ──────────────────────────────────────────── */
+.statusCard {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  background: linear-gradient(150deg, var(--bg-elevated), var(--bg-panel));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  box-shadow: 0 0 16px var(--rank-glow), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.crest {
+  position: relative;
+  width: 64px;
+  height: 72px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  box-shadow: 0 0 20px var(--rank-glow);
+}
+
+.crest::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  background: rgba(10, 10, 18, 0.55);
+}
+
+.crestLetter {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2rem;
+  color: #fff;
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
+}
+
+.meta { flex: 1; }
+
+.rankName {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.05em;
+  color: var(--rank-color);
+  text-shadow: 0 0 12px var(--rank-glow);
+}
+
+.levelRow {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.levelLabel {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+}
+
+.levelNum {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+.xpBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.xpTotal {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--text);
+}
+
+.xpUnit {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+}
+
+/* ── Level XP bar ─────────────────────────────────────────── */
+.barSection { margin-top: var(--space-md); }
+
+.barTrack {
+  height: 8px;
+  background: var(--bg-panel-2);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-bright), var(--accent));
+  box-shadow: 0 0 10px rgba(79, 122, 255, 0.6);
+  border-radius: 100px;
+  transition: width 0.6s var(--ease-out);
+}
+
+.barLabels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+}
+
+.mono { font-family: var(--font-mono); }
+
+/* ── Rank progression ─────────────────────────────────────── */
+.rankProgress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.rankCur,
+.rankNext {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  min-width: 16px;
+  text-align: center;
+}
+
+.rankTrack {
+  flex: 1;
+  height: 4px;
+  background: var(--bg-panel-2);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.rankBarFill {
+  height: 100%;
+  background: var(--rank-color);
+  box-shadow: 0 0 8px var(--rank-glow);
+  border-radius: 100px;
+  transition: width 0.6s var(--ease-out);
+}

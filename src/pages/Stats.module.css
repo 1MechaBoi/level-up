@@ -1,0 +1,290 @@
+.page {
+  width: 100%;
+  padding: var(--space-lg) var(--space-md) calc(var(--nav-height) + var(--space-lg));
+}
+
+.header { margin-bottom: var(--space-md); }
+
+.kicker {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+}
+
+.name {
+  font-size: 1.6rem;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+/* ── Rank crest card ──────────────────────────────────────── */
+.rankCard {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  background: linear-gradient(150deg, var(--bg-elevated), var(--bg-panel));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  box-shadow: 0 0 16px var(--rank-glow), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.crest {
+  position: relative;
+  width: 64px;
+  height: 72px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  box-shadow: 0 0 20px var(--rank-glow);
+}
+
+.crest::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  background: rgba(10, 10, 18, 0.55);
+}
+
+.crestLetter {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2rem;
+  color: #fff;
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
+}
+
+.rankInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rankName {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.05em;
+  color: var(--rank-color);
+  text-shadow: 0 0 12px var(--rank-glow);
+}
+
+.levelLine {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+
+.levelLine strong {
+  font-family: var(--font-mono);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.xpTotal {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--accent-bright);
+  margin-top: 2px;
+}
+
+/* ── Level XP bar ─────────────────────────────────────────── */
+.barSection { margin-top: var(--space-md); }
+
+.barTrack {
+  height: 8px;
+  background: var(--bg-panel-2);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-bright), var(--accent));
+  box-shadow: 0 0 10px rgba(79, 122, 255, 0.6);
+  border-radius: 100px;
+  transition: width 0.6s var(--ease-out);
+}
+
+.barLabels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+}
+
+.mono { font-family: var(--font-mono); }
+
+/* ── Rank progression ─────────────────────────────────────── */
+.rankProgress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.rankCur,
+.rankNext {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  min-width: 16px;
+  text-align: center;
+}
+
+.rankTrack {
+  flex: 1;
+  height: 4px;
+  background: var(--bg-panel-2);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.rankBarFill {
+  height: 100%;
+  background: var(--rank-color);
+  box-shadow: 0 0 8px var(--rank-glow);
+  border-radius: 100px;
+  transition: width 0.6s var(--ease-out);
+}
+
+/* ── Lifetime stat tiles ──────────────────────────────────── */
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+.statTile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-sm) 6px;
+}
+
+.statValue {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--text);
+}
+
+.statLabel {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+
+/* ── Badge showcase ───────────────────────────────────────── */
+.showcaseTitle {
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin: var(--space-lg) 0 var(--space-sm);
+}
+
+.catSection { margin-bottom: var(--space-lg); }
+
+.catHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.catIcon { font-size: 1rem; }
+
+.catLabel {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.catCount {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-dim);
+}
+
+.catLine {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border), transparent);
+}
+
+.badgeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+}
+
+.badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+  border-radius: var(--radius);
+  padding: var(--space-sm) 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  transition: transform 0.14s, box-shadow 0.2s;
+}
+
+.earned {
+  border-color: var(--rarity-color);
+  box-shadow: 0 0 14px var(--rarity-glow), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.earned:hover { transform: translateY(-2px); box-shadow: 0 0 20px var(--rarity-glow); }
+
+.locked {
+  opacity: 0.55;
+  filter: grayscale(0.6);
+}
+
+.badgeIcon {
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.locked .badgeIcon { opacity: 0.6; }
+
+.badgeName {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.15;
+}
+
+.locked .badgeName { color: var(--text-dim); }
+
+.badgeRarity {
+  font-size: 0.56rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--rarity-color, var(--text-faint));
+}
+
+.locked .badgeRarity { color: var(--text-faint); }

@@ -1,0 +1,138 @@
+.card {
+  position: relative;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--cat-color);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+  margin-bottom: var(--space-sm);
+  overflow: hidden;
+  animation: cardEnter 0.3s var(--ease-out);
+  box-shadow: 0 0 0 0 transparent;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--cat-color) 8%, transparent), transparent 40%);
+  pointer-events: none;
+}
+
+.active {
+  border-color: color-mix(in srgb, var(--cat-color) 50%, var(--border));
+  animation: cardEnter 0.3s var(--ease-out), pulseGlow 2.4s ease-in-out infinite 0.3s;
+}
+
+.dismissing {
+  animation: cardDismiss 0.32s var(--ease-out) forwards;
+  pointer-events: none;
+}
+
+.head {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: flex-start;
+  margin-bottom: var(--space-md);
+}
+
+.icon {
+  font-size: 1.4rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--cat-color) 60%, transparent));
+}
+
+.textWrap { flex: 1; }
+
+.text {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.hint {
+  font-size: 0.76rem;
+  color: var(--text-dim);
+  margin-top: 3px;
+}
+
+/* ── Yes / No ─────────────────────────────────────────────── */
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+}
+
+.choice {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-panel-2);
+  color: var(--text-dim);
+  transition: all 0.15s var(--ease-out);
+}
+
+.no:hover    { border-color: var(--danger); color: var(--danger); }
+.yes:hover   { border-color: var(--success); color: var(--success); }
+
+.noSel {
+  border-color: var(--danger);
+  background: rgba(239, 68, 68, 0.16);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.4);
+}
+
+.yesSel {
+  border-color: var(--success);
+  background: rgba(34, 197, 94, 0.16);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.45);
+}
+
+/* ── Step tiers ───────────────────────────────────────────── */
+.tiers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+}
+
+.tier {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-panel-2);
+  transition: all 0.15s var(--ease-out);
+}
+
+.tier:hover { border-color: var(--accent); }
+
+.tierLabel {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.tierXp {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-dim);
+}
+
+.tierSel {
+  border-color: var(--accent);
+  background: rgba(79, 122, 255, 0.16);
+  box-shadow: var(--glow-blue);
+}
+
+.tierSel .tierXp { color: var(--accent); }

@@ -1,0 +1,85 @@
+/* ============================================================
+   LEVEL UP — Design Tokens
+   Solo Leveling "hunter gate system" aesthetic
+   ============================================================ */
+
+:root {
+  /* ── Surfaces ─────────────────────────────────────────── */
+  --bg-base: #0a0a12;       /* near-black, blue-tinted */
+  --bg-panel: #0d0d1a;      /* raised panels */
+  --bg-panel-2: #11111f;    /* nested panels */
+  --bg-elevated: #15152a;   /* hovered / active panels */
+
+  /* ── Accents ──────────────────────────────────────────── */
+  --accent: #4f7aff;        /* gate-glow blue */
+  --accent-bright: #3d6bf8;
+  --accent-dim: #2a3a7a;
+  --purple: #9333ea;
+  --purple-deep: #6b21a8;
+
+  /* ── Rank colors (blueprint section 5.3 + visual spec) ── */
+  --rank-e: #94a3b8;        /* stone grey */
+  --rank-d: #60a5fa;        /* steel blue */
+  --rank-c: #10b981;        /* emerald green */
+  --rank-b: #a855f7;        /* violet */
+  --rank-a: #f59e0b;        /* gold */
+  --rank-s: #ef4444;        /* red (gradients to gold) */
+  --rank-s-2: #f59e0b;
+
+  /* ── Status ───────────────────────────────────────────── */
+  --success: #22c55e;       /* neon green / yes */
+  --danger: #ef4444;        /* muted red / no */
+  --warning: #f59e0b;
+
+  /* ── Streak fire ──────────────────────────────────────── */
+  --fire-standard: #f97316; /* orange (7-16 days) */
+  --fire-blue: #3b82f6;     /* blue flames (17+ days) */
+  --fire-blue-glow: #6b21a8;
+
+  /* ── Score ring tiers ─────────────────────────────────── */
+  --score-low: #ef4444;     /* 0-40 */
+  --score-mid: #f97316;     /* 41-60 */
+  --score-high: #eab308;    /* 61-80 */
+  --score-max: #22c55e;     /* 81-100 */
+
+  /* ── Text ─────────────────────────────────────────────── */
+  --text: #f8fafc;          /* white primary */
+  --text-dim: #94a3b8;      /* slate secondary */
+  --text-faint: #475569;    /* tertiary / disabled */
+
+  /* ── Borders & glows ──────────────────────────────────── */
+  --border: #1e1e36;
+  --border-glow: rgba(79, 122, 255, 0.3);
+  --glow-blue: 0 0 12px rgba(79, 122, 255, 0.3);
+  --glow-blue-strong: 0 0 20px rgba(79, 122, 255, 0.45);
+  --glow-purple: 0 0 16px rgba(147, 51, 234, 0.35);
+
+  /* ── Rarity (badges) ──────────────────────────────────── */
+  --rarity-common: #94a3b8;
+  --rarity-rare: #3b82f6;
+  --rarity-epic: #a855f7;
+  --rarity-legendary: #f59e0b;
+
+  /* ── Typography ───────────────────────────────────────── */
+  --font-display: 'Rajdhani', 'Orbitron', sans-serif;  /* ranks, headings */
+  --font-body: 'Inter', 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace; /* numbers */
+
+  /* ── Spacing & shape ──────────────────────────────────── */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* ── Layout ───────────────────────────────────────────── */
+  --nav-height: 64px;
+  --max-width: 480px;
+
+  /* ── Motion ───────────────────────────────────────────── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
