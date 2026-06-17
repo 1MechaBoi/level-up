@@ -1,16 +1,20 @@
 /*
  * Level Up service worker (BLUEPRINT 9.2).
- * - App shell cached on install so the app loads offline.
+ * - The index shell is cached at RUNTIME (network-first) so it always points
+ *   at the latest build's assets — never a stale precache referencing deleted
+ *   hashed files (which would 404 and blank the app after a deploy).
  * - Supabase / cross-origin API: network-first, never cached (private, fresh).
- * - Same-origin static assets: stale-while-revalidate.
+ * - Same-origin hashed assets: cache-first (immutable), revalidated in bg.
+ *
+ * Bump CACHE_VERSION on each deploy that changes caching behaviour; the new
+ * worker takes over immediately (skipWaiting + clients.claim) and purges old
+ * caches, so users never get stuck on a stale shell.
  */
-const CACHE = 'levelup-v1';
-const APP_SHELL = ['./', './index.html'];
+const CACHE_VERSION = 'v2';
+const CACHE = `levelup-${CACHE_VERSION}`;
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(APP_SHELL)).then(() => self.skipWaiting()),
-  );
+self.addEventListener('install', () => {
+  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
@@ -32,15 +36,21 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Page navigations: network-first, fall back to the cached app shell when offline.
+  // Page navigations: network-first; cache the latest good shell; use it offline.
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request).catch(() => caches.match('./index.html').then((r) => r || caches.match('./'))),
+      fetch(request)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(request, copy));
+          return res;
+        })
+        .catch(() => caches.match(request).then((r) => r || caches.match('./'))),
     );
     return;
   }
 
-  // Same-origin static assets: serve cached immediately, refresh in the background.
+  // Same-origin hashed assets: serve cached immediately, refresh in the background.
   event.respondWith(
     caches.match(request).then((cached) => {
       const network = fetch(request)
